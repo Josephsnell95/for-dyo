@@ -18,10 +18,10 @@ const S = {
   story: DEFAULT_STORY.map(id => ({ uid: uid++, id, fields: {} })),
 };
 try {
-  const saved = JSON.parse(localStorage.getItem('fordyo') || 'null');
+  const saved = JSON.parse(localStorage.getItem('fordesi') || 'null');
   if (saved?.story?.every(i => SEGMENTS[i.id])) { S.story = saved.story.map(i => ({ ...i, uid: uid++ })); S.names = { ...S.names, ...saved.names }; }
 } catch (e) { /* storage unavailable: start fresh */ }
-const save = () => { try { localStorage.setItem('fordyo', JSON.stringify({ story: S.story.map(({ id, fields }) => ({ id, fields })), names: S.names })); } catch (e) { } };
+const save = () => { try { localStorage.setItem('fordesi', JSON.stringify({ story: S.story.map(({ id, fields }) => ({ id, fields })), names: S.names })); } catch (e) { } };
 
 let A = null, plan = [], duration = 0, audio = null, audioDirty = true;
 const namesFor = () => ({ hero: S.names.hero, me: S.names.carried, jester: S.names.jester, boss: S.names.boss });
@@ -171,7 +171,7 @@ $('#export').onclick = async () => {
   try {
     const blob = await exportVideo({ drawAt, duration, audio: getAudio(), signal: abort.signal, onProgress: p => { bar.value = p; } });
     const url = URL.createObjectURL(blob), ext = blob.type.includes('mp4') ? 'mp4' : 'webm';
-    const name = `${(S.names.hero || 'fordyo').replace(/[^\w -]/g, '').trim() || 'fordyo'}.${ext}`;
+    const name = `${(S.names.hero || 'fordesi').replace(/[^\w -]/g, '').trim() || 'fordesi'}.${ext}`;
     out.innerHTML = `<video src="${url}" controls playsinline></video><a class="btn" download="${name}" href="${url}">Download ${ext.toUpperCase()}</a>`;
     if (navigator.canShare?.({ files: [new File([blob], name, { type: blob.type })] })) {
       const sh = document.createElement('button'); sh.className = 'btn ghost'; sh.textContent = 'Share';
@@ -184,4 +184,4 @@ $('#export').onclick = async () => {
 
 // ---------- start ----------
 document.fonts.load('48px "Bangers"').catch(() => { }).then(() => document.fonts.load('600 40px "Fredoka"')).catch(() => { }).finally(() => { rebuild(); });
-window.__fordyo = { S, drawAt: (ctx, t) => drawAt(ctx, t), get plan() { return plan; }, get duration() { return duration; } };
+window.__fordesi = { S, drawAt: (ctx, t) => drawAt(ctx, t), get plan() { return plan; }, get duration() { return duration; } };

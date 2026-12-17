@@ -1,8 +1,8 @@
-# For-dyo
+# For-Desi
 
 Make an anime-style "carry" video from screenshots of your game characters, right in the browser. Your friend keeps getting wiped, calls for help, and the hero turns up, tucks them under one arm and flattens the boss. You choose the segments, rewrite every line and export a vertical MP4.
 
-**Live:** https://josephsnell95.github.io/for-dyo/
+**Live:** https://josephsnell95.github.io/for-desi/
 
 It started as a one-off Christmas video for a Sword X Staff guild leader ([the original](https://github.com/Josephsnell95/the-carry), made in Python). This is the same idea, rebuilt so anyone can make their own.
 
